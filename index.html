@@ -1,0 +1,134 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Sweetness for Love</title>  
+  
+<style>  
+body{  
+    margin:0;  
+    height:100vh;  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);  
+    font-family: 'Poppins', sans-serif;  
+}  
+  
+/* Reel size 9:16 */  
+.reel{  
+    width:360px;  
+    height:640px;  
+    display:flex;  
+    justify-content:center;  
+    align-items:center;  
+}  
+  
+.card{  
+    background:#fff;  
+    width:85%;  
+    padding:25px;  
+    border-radius:20px;  
+    text-align:center;  
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);  
+    animation:pop 0.4s ease;  
+}  
+  
+@keyframes pop{  
+    from{transform:scale(0.9);opacity:0}  
+    to{transform:scale(1);opacity:1}  
+}  
+  
+h2{  
+    color:#ff4d6d;  
+    margin-bottom:10px;  
+}  
+  
+p{  
+    font-size:14px;  
+    color:#555;  
+}  
+  
+button{  
+    margin-top:15px;  
+    padding:10px 22px;  
+    border:none;  
+    border-radius:25px;  
+    background:#ff4d6d;  
+    color:white;  
+    font-size:15px;  
+    cursor:pointer;  
+}  
+  
+.love-btn{  
+    background:#ff4d6d;  
+}  
+  
+.hmm-btn{  
+    background:#ddd;  
+    color:#777;  
+    cursor:not-allowed;  
+}  
+</style>  
+</head>  
+  
+<body>  
+  
+<div class="reel">  
+<div class="card">  
+    <h2 id="title">Hey Love 💝</h2>  
+    <p id="text">Chocolate Day par tumse zyada sweet kuch nahi 😍</p>  
+  
+    <button id="btn" onclick="nextCard()">Next Chocolate 🍫</button>  
+  
+    <!-- last page buttons -->  
+    <div id="lastBtns" style="display:none;">  
+        <button class="love-btn" onclick="alert('Bestie loves you too 💖')">  
+            I love you too  
+        </button>  
+        <br>  
+        <button class="hmm-btn" disabled>  
+            hmm  
+        </button>  
+    </div>  
+</div>  
+</div>  
+  
+<script>  
+let data = [  
+{  
+ title:"Dairy Milk 🍫",  
+ text:"Love, duniya ki sabse sweet ladki ho tum 💖"  
+},  
+{  
+ title:"Dark Chocolate 🍩",  
+ text:"Thodi si moody, par dil se bilkul pure ho 💕"  
+},  
+{  
+ title:"Ferrero Rocher 🎁",  
+ text:"Tum mere liye ek premium chocolate ho 😘"  
+},  
+{  
+ title:"I love you bestie 💓",  
+ text:"Hamesha special rahogi tum ✨"  
+}  
+];  
+  
+let i=0;  
+function nextCard(){  
+    i++;  
+    if(i < data.length){  
+        document.getElementById("title").innerText = data[i].title;  
+        document.getElementById("text").innerText = data[i].text;  
+    }  
+  
+    if(i === data.length-1){  
+        document.getElementById("btn").style.display = "none";  
+        document.getElementById("lastBtns").style.display = "block";  
+    }  
+}  
+</script>  
+  
+</body>  
+</html>
